@@ -6,93 +6,83 @@
     </p>
 
 ```mermaid
-flowchart LR
-    DEV["Student or Developer"]
+timeline
+    title C# Programming Language Timeline
 
-    subgraph EDIT["Development<br/>Environment"]
-        VS["Visual Studio"]
-        VSCODE["Visual Studio<br/>Code"]
-        RIDER["JetBrains<br/>Rider"]
-        SDK[".NET SDK"]
-        CLI["dotnet CLI"]
-        NUGET["NuGet"]
-    end
+    1999 : Microsoft begins developing C#
+         : Project initially named Cool
+         : Led by Anders Hejlsberg
 
-    subgraph BUILD["Build Pipeline"]
-        SOURCE["C# Source<br/>Files"]
-        PROJECT["Project<br/>File"]
-        RESTORE["Package<br/>Restore"]
-        COMPILER["C#<br/>Compiler"]
-        IL["CIL and<br/>Metadata"]
-        ASSEMBLY["DLL or<br/>EXE Assembly"]
-    end
+    2000 : C# publicly announced
+         : Designed for the Microsoft .NET platform
 
-    subgraph RUNTIME["Execution<br/>Environment"]
-        HOST[".NET Host"]
-        CLR["Common Language<br/>Runtime"]
-        JIT["JIT<br/>Compiler"]
-        GC["Garbage<br/>Collector"]
-        NATIVE["Native<br/>Machine Code"]
-        OS["Operating<br/>System"]
-    end
+    2002 : C# 1.0 released
+         : Classes, interfaces, properties, events, and delegates
+         : Released with .NET Framework 1.0
 
-    subgraph ANALYSIS["Development and<br/>Analysis Tools"]
-        DEBUGGER["Debugger"]
-        TEST["Test Explorer"]
-        PROFILER["Performance<br/>Profiler"]
-        FORMAT["Code<br/>Formatter"]
-        ANALYZER["Roslyn<br/>Analyzers"]
-        LOG["Logging<br/>Tools"]
-    end
+    2005 : C# 2.0 released
+         : Generics
+         : Nullable value types
+         : Anonymous methods and iterators
 
-    DEV --> VS
-    DEV --> VSCODE
-    DEV --> RIDER
+    2007 : C# 3.0 released
+         : LINQ
+         : Lambda expressions
+         : Extension methods and anonymous types
 
-    VS --> SDK
-    VSCODE --> CLI
-    RIDER --> SDK
-    NUGET --> RESTORE
+    2010 : C# 4.0 released
+         : Dynamic binding
+         : Named and optional arguments
+         : Improved COM interoperability
 
-    SOURCE --> COMPILER
-    PROJECT --> RESTORE
-    RESTORE --> COMPILER
-    SDK --> COMPILER
-    CLI --> COMPILER
+    2012 : C# 5.0 released
+         : Async and await
+         : Caller information attributes
 
-    COMPILER --> IL
-    IL --> ASSEMBLY
+    2015 : C# 6.0 released
+         : String interpolation
+         : Null-conditional operators
+         : Expression-bodied members
 
-    ASSEMBLY --> HOST
-    HOST --> CLR
-    CLR --> JIT
-    CLR --> GC
-    JIT --> NATIVE
-    NATIVE --> OS
+    2017 : C# 7.0 released
+         : Tuples and deconstruction
+         : Pattern matching
+         : Local functions
 
-    SOURCE -.-> FORMAT
-    SOURCE -.-> ANALYZER
-    ASSEMBLY -.-> DEBUGGER
-    ASSEMBLY -.-> TEST
-    CLR -.-> PROFILER
-    ASSEMBLY -.-> LOG
+    2019 : C# 8.0 released
+         : Nullable reference types
+         : Asynchronous streams
+         : Default interface methods
 
-    DEBUGGER --> DEV
-    TEST --> DEV
-    PROFILER --> DEV
-    ANALYZER --> DEV
+    2020 : C# 9.0 released
+         : Record types
+         : Init-only properties
+         : Top-level statements
 
-    classDef human fill:#263238,color:#fff,stroke:#111,stroke-width:2px
-    classDef development fill:#e3f2fd,color:#111,stroke:#1e88e5
-    classDef build fill:#e8f5e9,color:#111,stroke:#43a047
-    classDef runtime fill:#fff3e0,color:#111,stroke:#fb8c00
-    classDef analysis fill:#f3e5f5,color:#111,stroke:#8e24aa
+    2021 : C# 10 released
+         : Global using directives
+         : File-scoped namespaces
+         : Record structures
 
-    class DEV human
-    class VS,VSCODE,RIDER,SDK,CLI,NUGET development
-    class SOURCE,PROJECT,RESTORE,COMPILER,IL,ASSEMBLY build
-    class HOST,CLR,JIT,GC,NATIVE,OS runtime
-    class DEBUGGER,TEST,PROFILER,FORMAT,ANALYZER,LOG analysis
+    2022 : C# 11 released
+         : Required members
+         : Raw string literals
+         : Generic math support
+
+    2023 : C# 12 released
+         : Primary constructors
+         : Collection expressions
+         : Inline arrays
+
+    2024 : C# 13 released
+         : Params collections
+         : New lock type and semantics
+         : Improved ref struct support
+
+    2025 : C# 14 released
+         : Extension members
+         : Null-conditional assignment
+         : Field-backed properties
 ```
 
 # **`Awesome`** C# Programming Resources [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
