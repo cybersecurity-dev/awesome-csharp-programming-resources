@@ -100,61 +100,47 @@ timeline
 </p>
 
 ```mermaid
-flowchart LR
-    SOURCE["C# Source Code<br/>.cs files"]
-    PROJECT["Project Configuration<br/>.csproj"]
-    PACKAGES["NuGet Packages"]
+gantt
+    title C# Programming Steps - 6-Month Roadmap
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
 
-    SOURCE --> BUILD["dotnet build"]
-    PROJECT --> BUILD
-    PACKAGES --> RESTORE["Package Restore"]
-    RESTORE --> BUILD
+    section Month 1: C# Foundations
+    Weeks 1-2 - Setup, syntax, variables and types        :m1a, 2027-01-01, 14d
+    Console calculator completed                          :milestone, m1b, 2027-01-14, 0d
+    Weeks 3-4 - Conditions, loops, methods and exceptions :m1c, 2027-01-15, 17d
+    Command-line task manager completed                   :milestone, m1d, 2027-01-31, 0d
 
-    BUILD --> ROSLYN["Roslyn C# Compiler"]
+    section Month 2: Object-Oriented Programming
+    Weeks 5-6 - Classes, objects, properties and records  :m2a, 2027-02-01, 14d
+    Record-based inventory model completed                :milestone, m2b, 2027-02-14, 0d
+    Weeks 7-8 - Interfaces, inheritance and polymorphism  :m2c, 2027-02-15, 14d
+    Extensible payment-processing model                   :milestone, m2d, 2027-02-28, 0d
 
-    ROSLYN --> CHECK{"Compilation<br/>successful?"}
+    section Month 3: Collections and Data Processing
+    Weeks 9-10 - Generics, collections and nullable types :m3a, 2027-03-01, 14d
+    Generic repository implemented                        :milestone, m3b, 2027-03-14, 0d
+    Weeks 11-12 - Delegates, lambdas and LINQ             :m3c, 2027-03-15, 17d
+    LINQ data-analysis application                         :milestone, m3d, 2027-03-31, 0d
 
-    CHECK -->|"No"| ERRORS["Syntax,<br/>type or<br/>reference errors"]
-    ERRORS --> SOURCE
+    section Month 4: Modern .NET Development
+    Weeks 13-14 - Async, await, tasks and cancellation    :m4a, 2027-04-01, 14d
+    Asynchronous API client completed                      :milestone, m4b, 2027-04-14, 0d
+    Weeks 15-16 - Files, JSON, HTTP and dependency injection :m4c, 2027-04-15, 16d
+    Layered data-processing service                        :milestone, m4d, 2027-04-30, 0d
 
-    CHECK -->|"Yes"| ASSEMBLY["Managed<br/>Assembly<br/>EXE or DLL"]
+    section Month 5: Testing and Applications
+    Weeks 17-18 - xUnit, Moq and integration testing      :m5a, 2027-05-01, 14d
+    Automated unit and integration test suite              :milestone, m5b, 2027-05-14, 0d
+    Weeks 19-20 - ASP.NET Core, EF Core and CI pipeline   :crit, m5c, 2027-05-15, 17d
+    Tested Web API with automated CI                       :milestone, m5d, 2027-05-31, 0d
 
-    ASSEMBLY --> IL["Common<br/>Intermediate<br/>Language"]
-    ASSEMBLY --> META["Type<br/>Metadata"]
-    ASSEMBLY --> MANIFEST["Assembly<br/>Manifest"]
-
-    IL --> HOST[".NET Host"]
-    META --> CLR["Common<br/>Language<br/>Runtime"]
-    MANIFEST --> CLR
-    HOST --> CLR
-
-    CLR --> LOAD["Assembly Loading"]
-    LOAD --> VERIFY["Type and<br/>Safety Checks"]
-    VERIFY --> JIT["JIT<br/>Compilation"]
-    JIT --> MACHINE["Native<br/>Machine Code"]
-    MACHINE --> CPU["CPU<br/>Execution"]
-
-    CLR --> GC["Garbage<br/>Collection"]
-    CLR --> EXCEPT["Exception<br/>Handling"]
-    CLR --> THREAD["Thread and<br/>Task Management"]
-
-    GC -.-> MACHINE
-    EXCEPT -.-> MACHINE
-    THREAD -.-> MACHINE
-
-    classDef source fill:#e3f2fd,color:#111,stroke:#1e88e5
-    classDef compiler fill:#e8f5e9,color:#111,stroke:#43a047
-    classDef decision fill:#fff3e0,color:#111,stroke:#fb8c00,stroke-width:2px
-    classDef assembly fill:#f3e5f5,color:#111,stroke:#8e24aa
-    classDef runtime fill:#e0f7fa,color:#111,stroke:#00838f
-    classDef error fill:#ffebee,color:#111,stroke:#e53935
-
-    class SOURCE,PROJECT,PACKAGES,RESTORE source
-    class BUILD,ROSLYN compiler
-    class CHECK decision
-    class ASSEMBLY,IL,META,MANIFEST assembly
-    class HOST,CLR,LOAD,VERIFY,JIT,MACHINE,CPU,GC,EXCEPT,THREAD runtime
-    class ERRORS error
+    section Month 6: Advanced Topics
+    Weeks 21-22 - Pattern matching, spans and performance :m6a, 2027-06-01, 14d
+    Benchmarked and optimized processing component         :milestone, m6b, 2027-06-14, 0d
+    Weeks 23-24 - Reflection, source generators and architecture :crit, m6c, 2027-06-15, 15d
+    Advanced modular C# application                        :milestone, m6d, 2027-06-29, 0d
+    Six-month roadmap completed                            :milestone, done, final, 2027-06-30, 0d
 ```
 
 ## 📖 Contents
